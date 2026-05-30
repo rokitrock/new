@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World Cup 2026 — Predictions League</title>
+  <meta name="description" content="Predict how far each team goes at the 2026 World Cup. Score points as the tournament unfolds." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="cup">🏆</div>
+        <div>
+          <h1>World Cup 2026 — Predictions League</h1>
+          <small>Predict how far each of the 48 teams goes. Earn points as teams are knocked out.</small>
+        </div>
+      </div>
+      <div class="userbox" id="userbox"></div>
+    </div>
+
+    <!-- Sign-in gate -->
+    <div id="gate" class="gate hidden">
+      <div class="cup">🏆</div>
+      <h2>Predictions League</h2>
+      <p>Sign in to make your picks and join the leaderboard.</p>
+      <button class="btn primary" id="signinBtn">Sign in with Google</button>
+      <p class="note" id="gateNote" style="margin-top:18px"></p>
+    </div>
+
+    <!-- Main app -->
+    <div id="app" class="hidden">
+      <div class="tabs">
+        <div class="tab active" data-tab="predict">My Predictions</div>
+        <div class="tab" data-tab="leaderboard">Leaderboard</div>
+        <div class="tab" data-tab="results">Results</div>
+        <div class="tab hidden" data-tab="admin" id="adminTab">Admin</div>
+      </div>
+
+      <!-- PREDICTIONS -->
+      <section class="view active" id="view-predict">
+        <div class="banner" id="predictBanner">
+          For every team, choose the <b>furthest stage you think they’ll reach</b>. You can change picks until they’re locked.
+          <div class="legend">
+            <div><b>Group</b> 1 pt</div><div><b>R32</b> 2</div><div><b>R16</b> 4</div>
+            <div><b>QF</b> 7</div><div><b>SF</b> 11</div><div><b>Final</b> 16</div><div><b>Winner</b> 25</div>
+            <div>· Exact stage = full points, off-by-one = half.</div>
+          </div>
+        </div>
+        <div class="groups" id="groups"></div>
+        <div class="sticky-actions">
+          <div class="note" id="predictStatus">—</div>
+          <div>
+            <button class="btn ghost" id="clearBtn">Clear</button>
+            <button class="btn primary" id="saveBtn">Save predictions</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEADERBOARD -->
+      <section class="view" id="view-leaderboard">
+        <div class="kpis" id="kpis"></div>
+        <div class="panel">
+          <table>
+            <thead><tr><th class="rank">#</th><th>Player</th><th>Decided</th><th class="pts">Points</th></tr></thead>
+            <tbody id="lbBody"></tbody>
+          </table>
+          <p class="note" id="lbNote" style="margin-top:12px"></p>
+        </div>
+      </section>
+
+      <!-- RESULTS / my breakdown -->
+      <section class="view" id="view-results">
+        <div class="panel">
+          <h3 style="margin-top:0">Your team-by-team breakdown</h3>
+          <p class="note">Updates automatically as admins record how far each team got.</p>
+          <table>
+            <thead><tr><th>Team</th><th>Your pick</th><th>Actual</th><th class="pts">Points</th></tr></thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ADMIN -->
+      <section class="view" id="view-admin">
+        <div class="banner ok">
+          Admin only. Set how far each team actually got. Everyone’s scores recompute instantly.
+          Update this daily as teams are eliminated.
+        </div>
+        <div class="sticky-actions" style="position:static;margin:0 0 16px">
+          <div class="note">Tip: leave a team blank until its fate is known.</div>
+          <div>
+            <button class="btn ghost" id="apiFetchBtn">Try API fetch</button>
+            <button class="btn primary" id="saveResultsBtn">Save results</button>
+          </div>
+        </div>
+        <div class="groups" id="adminGroups"></div>
+      </section>
+    </div>
+
+    <p class="note" style="margin-top:40px;text-align:center">
+      Built for friends &amp; family pools · Data stored in your own Firebase project.
+    </p>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
